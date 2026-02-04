@@ -63,12 +63,12 @@ public final class InfinityItemsCommands {
         }
 
         int cost = Math.max(0, InfinityItems.getConfig().injectLevelCost);
-        if (!player.getAbilities().creativeMode && player.experienceLevel < cost) {
+        if (!player.abilities.creativeMode && player.experienceLevel < cost) {
             source.sendError(new TranslatableText("command.infinityitems.inject.level", cost));
             return 0;
         }
 
-        if (!player.getAbilities().creativeMode && cost > 0) {
+        if (!player.abilities.creativeMode && cost > 0) {
             player.addExperienceLevels(-cost);
         }
 
@@ -103,11 +103,11 @@ public final class InfinityItemsCommands {
         }
 
         int cost = Math.max(0, InfinityItems.getConfig().removeLevelCost);
-        if (!player.getAbilities().creativeMode && player.experienceLevel < cost) {
+        if (!player.abilities.creativeMode && player.experienceLevel < cost) {
             source.sendError(new TranslatableText("command.infinityitems.remove.level", cost));
             return 0;
         }
-        if (!player.getAbilities().creativeMode && cost > 0) {
+        if (!player.abilities.creativeMode && cost > 0) {
             player.addExperienceLevels(-cost);
         }
 
@@ -138,11 +138,11 @@ public final class InfinityItemsCommands {
         }
 
         int cost = Math.max(0, InfinityItems.getConfig().moveLevelCost);
-        if (!player.getAbilities().creativeMode && player.experienceLevel < cost) {
+        if (!player.abilities.creativeMode && player.experienceLevel < cost) {
             source.sendError(new TranslatableText("command.infinityitems.move.level", cost));
             return 0;
         }
-        if (!player.getAbilities().creativeMode && cost > 0) {
+        if (!player.abilities.creativeMode && cost > 0) {
             player.addExperienceLevels(-cost);
         }
 

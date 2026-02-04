@@ -47,7 +47,7 @@ public class InfinityItems implements ModInitializer {
         if (getConfig().listAppliesToEffects && !isAllowedByList(stack)) {
             return false;
         }
-        if (stack.hasNbt() && stack.getNbt().getBoolean(NBT_INFINITY_KEY)) {
+        if (stack.hasTag() && stack.getTag().getBoolean(NBT_INFINITY_KEY)) {
             return true;
         }
         return EnchantmentHelper.getLevel(INFINITY_ENCHANTMENT, stack) > 0;
@@ -60,7 +60,7 @@ public class InfinityItems implements ModInitializer {
         if (!isAllowedByList(stack)) {
             return;
         }
-        stack.getOrCreateNbt().putBoolean(NBT_INFINITY_KEY, true);
+        stack.getOrCreateTag().putBoolean(NBT_INFINITY_KEY, true);
         if (EnchantmentHelper.getLevel(INFINITY_ENCHANTMENT, stack) <= 0) {
             stack.addEnchantment(INFINITY_ENCHANTMENT, 1);
         }
@@ -70,8 +70,8 @@ public class InfinityItems implements ModInitializer {
         if (stack == null || stack.isEmpty()) {
             return;
         }
-        if (stack.hasNbt()) {
-            stack.getNbt().remove(NBT_INFINITY_KEY);
+        if (stack.hasTag()) {
+            stack.getTag().remove(NBT_INFINITY_KEY);
         }
         Map<Enchantment, Integer> enchantments = EnchantmentHelper.get(stack);
         if (enchantments.remove(INFINITY_ENCHANTMENT) != null) {
@@ -88,7 +88,7 @@ public class InfinityItems implements ModInitializer {
     }
 
     public static boolean isTotem(ItemStack stack) {
-        return stack.isOf(Items.TOTEM_OF_UNDYING);
+        return stack.getItem() == Items.TOTEM_OF_UNDYING;
     }
 
     public static boolean shouldIgnoreDurability(ItemStack stack) {
@@ -110,7 +110,7 @@ public class InfinityItems implements ModInitializer {
             if (getConfig().enableBucketInfiniteUse) {
                 return 1;
             }
-            if (getConfig().enableLavaBucketInfiniteFuel && stack.isOf(Items.LAVA_BUCKET)) {
+            if (getConfig().enableLavaBucketInfiniteFuel && stack.getItem() == Items.LAVA_BUCKET) {
                 return 1;
             }
             return 0;
@@ -156,7 +156,7 @@ public class InfinityItems implements ModInitializer {
         if (!shouldApplyUseCost(stack)) {
             return true;
         }
-        if (player == null || player.getAbilities().creativeMode) {
+        if (player == null || player.abilities.creativeMode) {
             return true;
         }
         if (config.useCooldownTicks > 0 && player.getItemCooldownManager().isCoolingDown(stack.getItem())) {
@@ -179,7 +179,7 @@ public class InfinityItems implements ModInitializer {
         if (!shouldApplyUseCost(stack)) {
             return;
         }
-        if (player == null || player.getAbilities().creativeMode) {
+        if (player == null || player.abilities.creativeMode) {
             return;
         }
         if (config.useCostExperienceLevels > 0) {

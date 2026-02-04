@@ -53,7 +53,6 @@ public abstract class ArrowEntityMixin implements InfinityArrowAccessor {
             return;
         }
 
-        Entity cause = ((ProjectileEntity) (Object) this).getEffectCause();
         if (hasPotion) {
             for (StatusEffectInstance effect : this.potion.getEffects()) {
                 StatusEffectInstance infinite = new StatusEffectInstance(
@@ -63,7 +62,7 @@ public abstract class ArrowEntityMixin implements InfinityArrowAccessor {
                         effect.isAmbient(),
                         effect.shouldShowParticles()
                 );
-                target.addStatusEffect(infinite, cause);
+                target.addStatusEffect(infinite);
             }
         }
 
@@ -76,7 +75,7 @@ public abstract class ArrowEntityMixin implements InfinityArrowAccessor {
                         effect.isAmbient(),
                         effect.shouldShowParticles()
                 );
-                target.addStatusEffect(infinite, cause);
+                target.addStatusEffect(infinite);
             }
         }
     }

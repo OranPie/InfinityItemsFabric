@@ -24,7 +24,7 @@ public class AbstractFurnaceBlockEntityMixin {
         }
         if (InfinityItems.getConfig().enableLavaBucketInfiniteFuel
                 && InfinityItems.isInfinity(stack)
-                && stack.isOf(Items.LAVA_BUCKET)
+                && stack.getItem() == Items.LAVA_BUCKET
                 && "SET_FUEL_TIME_MAX".equalsIgnoreCase(InfinityItems.getConfig().infinityFuelMode)) {
             cir.setReturnValue(Integer.MAX_VALUE);
         }
@@ -40,7 +40,7 @@ public class AbstractFurnaceBlockEntityMixin {
         boolean infinityLava = InfinityItems.getConfig().enableLavaBucketInfiniteFuel
                 && "PREVENT_DECREASE_COUNT".equalsIgnoreCase(InfinityItems.getConfig().infinityFuelMode)
                 && InfinityItems.isInfinity(stack)
-                && stack.isOf(Items.LAVA_BUCKET);
+                && stack.getItem() == Items.LAVA_BUCKET;
         if (infinityFuelAll || infinityLava) {
             return;
         }

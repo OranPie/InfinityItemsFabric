@@ -19,9 +19,9 @@ public class MissingConfigScreen extends Screen {
     protected void init() {
         int x = this.width / 2 - 100;
         int y = this.height / 2 + 20;
-        this.addDrawableChild(new ButtonWidget(x, y, 200, 20, ScreenTexts.BACK, button -> {
+        this.addButton(new ButtonWidget(x, y, 200, 20, ScreenTexts.BACK, button -> {
             if (this.client != null) {
-                this.client.setScreen(parent);
+                this.client.openScreen(parent);
             }
         }));
     }
