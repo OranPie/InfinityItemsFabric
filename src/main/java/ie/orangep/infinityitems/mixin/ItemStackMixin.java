@@ -91,8 +91,7 @@ public abstract class ItemStackMixin {
         cir.setReturnValue(result);
     }
 
-    @Inject(method = "damage(ILjava/util/Random;Lnet/minecraft/server/network/ServerPlayerEntity;)Z",
-            at = @At("HEAD"), cancellable = true)
+    @Inject(method = "damage", at = @At("HEAD"), cancellable = true, require = 0)
     private void iis_damage(int amount, Random random, ServerPlayerEntity player, CallbackInfoReturnable<Boolean> cir) {
         ItemStack self = (ItemStack) (Object) this;
         if (!InfinityItems.shouldIgnoreDurability(self)) {
