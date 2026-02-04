@@ -1,8 +1,8 @@
 package ie.orangep.infinityitems.mixin;
 
 import ie.orangep.infinityitems.InfinityItems;
-import java.util.function.Consumer;
 import net.minecraft.entity.LivingEntity;
+import net.minecraft.entity.EquipmentSlot;
 import net.minecraft.entity.player.PlayerEntity;
 import net.minecraft.item.ItemStack;
 import net.minecraft.item.ItemUsageContext;
@@ -91,9 +91,9 @@ public abstract class ItemStackMixin {
         cir.setReturnValue(result);
     }
 
-    @Inject(method = "damage(ILnet/minecraft/util/math/random/Random;Lnet/minecraft/server/network/ServerPlayerEntity;)Z",
+    @Inject(method = "damage(ILnet/minecraft/util/math/random/Random;Lnet/minecraft/server/network/ServerPlayerEntity;Ljava/lang/Runnable;)V",
             at = @At("HEAD"), cancellable = true)
-    private void iis_damage(int amount, Random random, ServerPlayerEntity player, CallbackInfoReturnable<Boolean> cir) {
+    private void iis_damage(int amount, Random random, ServerPlayerEntity player, Runnable breakCallback, CallbackInfo ci) {
         ItemStack self = (ItemStack) (Object) this;
         if (!InfinityItems.shouldIgnoreDurability(self)) {
             return;
@@ -104,22 +104,22 @@ public abstract class ItemStackMixin {
             int damage = getDamage();
             int maxAllowed = Math.max(0, maxDamage - floor);
             if (damage >= maxAllowed) {
-                cir.setReturnValue(false);
+                ci.cancel();
                 return;
             }
             if (damage + amount > maxAllowed) {
                 setDamage(maxAllowed);
-                cir.setReturnValue(false);
+                ci.cancel();
                 return;
             }
             return;
         }
-        cir.setReturnValue(false);
+        ci.cancel();
     }
 
-    @Inject(method = "damage(ILnet/minecraft/entity/LivingEntity;Ljava/util/function/Consumer;)V",
+    @Inject(method = "damage(ILnet/minecraft/entity/LivingEntity;Lnet/minecraft/entity/EquipmentSlot;)V",
             at = @At("HEAD"), cancellable = true)
-    private <T extends LivingEntity> void iis_damage(int amount, T entity, Consumer<T> breakCallback, CallbackInfo ci) {
+    private void iis_damage(int amount, LivingEntity entity, EquipmentSlot slot, CallbackInfo ci) {
         ItemStack self = (ItemStack) (Object) this;
         if (!InfinityItems.shouldIgnoreDurability(self)) {
             return;
