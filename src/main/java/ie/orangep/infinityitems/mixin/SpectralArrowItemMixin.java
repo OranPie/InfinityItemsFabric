@@ -17,8 +17,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 public class SpectralArrowItemMixin {
 
     @Inject(method = "createArrow", at = @At("RETURN"))
-    private void iis_createArrow(World world, ItemStack stack, LivingEntity shooter,
-                                 CallbackInfoReturnable<PersistentProjectileEntity> cir) {
+    private void iis_createArrow(World world, ItemStack stack, LivingEntity shooter, ItemStack shotFrom, CallbackInfoReturnable<PersistentProjectileEntity> cir) {
         if (!InfinityItems.getConfig().enableSpectralArrowInfiniteDuration) {
             return;
         }

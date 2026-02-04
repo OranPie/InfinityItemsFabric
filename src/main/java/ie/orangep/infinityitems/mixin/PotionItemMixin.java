@@ -24,12 +24,12 @@ public class PotionItemMixin {
     }
 
     @Redirect(method = "finishUsing",
-            at = @At(value = "INVOKE", target = "Lnet/minecraft/item/ItemStack;decrement(I)V"))
-    private void iis_decrement(ItemStack stack, int amount) {
+            at = @At(value = "INVOKE", target = "Lnet/minecraft/item/ItemStack;decrementUnlessCreative(ILnet/minecraft/entity/LivingEntity;)V"))
+    private void iis_decrement(ItemStack stack, int amount, LivingEntity user) {
         if (InfinityItems.getConfig().enablePotionInfiniteUse && InfinityItems.isInfinity(stack)) {
             return;
         }
-        stack.decrement(amount);
+        stack.decrementUnlessCreative(amount, user);
     }
 
     @Redirect(method = "finishUsing",
