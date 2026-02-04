@@ -2,8 +2,10 @@ package ie.orangep.infinityitems.mixin;
 
 import ie.orangep.infinityitems.InfinityItems;
 import java.util.List;
-import net.minecraft.client.item.TooltipContext;
+
+import net.minecraft.client.item.TooltipType;
 import net.minecraft.entity.player.PlayerEntity;
+import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
 import net.minecraft.text.Text;
 import net.minecraft.util.Formatting;
@@ -16,8 +18,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 public class ItemStackTooltipMixin {
 
     @Inject(method = "getTooltip", at = @At("RETURN"))
-    private void iis_getTooltip(PlayerEntity player, TooltipContext context,
-                                CallbackInfoReturnable<List<Text>> cir) {
+    private void iis_getTooltip(Item.TooltipContext context, PlayerEntity player, TooltipType type, CallbackInfoReturnable<List<Text>> cir) {
         if (!InfinityItems.getConfig().enableInfinityTooltip) {
             return;
         }
