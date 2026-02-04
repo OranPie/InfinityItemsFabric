@@ -4,6 +4,7 @@ import ie.orangep.infinityitems.InfinityItems;
 import java.util.function.Consumer;
 import net.minecraft.entity.LivingEntity;
 import net.minecraft.entity.player.PlayerEntity;
+import net.minecraft.component.DataComponentTypes;
 import net.minecraft.entity.EquipmentSlot;
 import net.minecraft.item.ItemStack;
 import net.minecraft.item.Item;
@@ -149,6 +150,13 @@ public abstract class ItemStackMixin {
                          CallbackInfoReturnable<TypedActionResult<ItemStack>> cir) {
         ItemStack self = (ItemStack) (Object) this;
         if (!InfinityItems.shouldApplyUseCost(self)) {
+            if (InfinityItems.isInfinity(self)
+                    && self.get(DataComponentTypes.FOOD) != null
+                    && user != null
+                    && !user.canConsume(false)) {
+                user.setCurrentHand(hand);
+                cir.setReturnValue(TypedActionResult.consume(self));
+            }
             return;
         }
         if (!InfinityItems.canUseWithCosts(user, self)) {
