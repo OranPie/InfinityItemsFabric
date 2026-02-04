@@ -201,4 +201,12 @@ public abstract class ItemStackMixin {
             }
         }
     }
+
+    @Inject(method = "hasGlint", at = @At("HEAD"), cancellable = true)
+    private void iis_hasGlint(CallbackInfoReturnable<Boolean> cir) {
+        ItemStack self = (ItemStack) (Object) this;
+        if (InfinityItems.isInfinity(self)) {
+            cir.setReturnValue(true);
+        }
+    }
 }
