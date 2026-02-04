@@ -10,6 +10,7 @@ import net.minecraft.entity.projectile.ArrowEntity;
 import net.minecraft.entity.projectile.ProjectileEntity;
 import net.minecraft.potion.Potion;
 import net.minecraft.potion.Potions;
+import org.spongepowered.asm.mixin.Final;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.Unique;
@@ -22,6 +23,7 @@ public abstract class ArrowEntityMixin implements InfinityArrowAccessor {
     @Shadow
     private Potion potion;
 
+    @Final
     @Shadow
     private Set<StatusEffectInstance> effects;
 

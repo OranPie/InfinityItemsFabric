@@ -32,7 +32,7 @@ public class AbstractFurnaceBlockEntityMixin {
 
     @Redirect(method = "tick",
             at = @At(value = "INVOKE", target = "Lnet/minecraft/item/ItemStack;decrement(I)V"))
-    private static void iis_tickDecrement(ItemStack stack, int amount) {
+    private void iis_tickDecrement(ItemStack stack, int amount) {
         boolean infinityFuelAll = InfinityItems.getConfig().enableInfinityFuelAll
                 && "PREVENT_DECREASE_COUNT".equalsIgnoreCase(InfinityItems.getConfig().infinityFuelMode)
                 && InfinityItems.isInfinity(stack)

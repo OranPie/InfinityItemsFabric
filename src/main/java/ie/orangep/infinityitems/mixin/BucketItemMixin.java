@@ -13,7 +13,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 public class BucketItemMixin {
 
     @Inject(method = "getEmptiedStack", at = @At("HEAD"), cancellable = true)
-    private static void iis_getEmptiedStack(ItemStack stack, PlayerEntity player, CallbackInfoReturnable<ItemStack> cir) {
+    private void iis_getEmptiedStack(ItemStack stack, PlayerEntity player, CallbackInfoReturnable<ItemStack> cir) {
         if (InfinityItems.getConfig().enableBucketInfiniteUse && InfinityItems.isInfinity(stack)) {
             cir.setReturnValue(stack.copy());
         }
