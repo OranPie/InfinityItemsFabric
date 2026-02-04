@@ -1,17 +1,16 @@
 package ie.orangep.infinityitems.client;
 
 import net.minecraft.client.gui.screen.Screen;
-import net.minecraft.client.gui.screen.ScreenTexts;
 import net.minecraft.client.gui.widget.ButtonWidget;
-import net.minecraft.client.util.math.MatrixStack;
+import net.minecraft.client.gui.DrawContext;
+import net.minecraft.screen.ScreenTexts;
 import net.minecraft.text.Text;
-import net.minecraft.text.TranslatableText;
 
 public class MissingConfigScreen extends Screen {
     private final Screen parent;
 
     public MissingConfigScreen(Screen parent) {
-        super(new TranslatableText("config.infinityitems.missing.title"));
+        super(Text.translatable("config.infinityitems.missing.title"));
         this.parent = parent;
     }
 
@@ -19,20 +18,25 @@ public class MissingConfigScreen extends Screen {
     protected void init() {
         int x = this.width / 2 - 100;
         int y = this.height / 2 + 20;
-        this.addDrawableChild(new ButtonWidget(x, y, 200, 20, ScreenTexts.BACK, button -> {
-            if (this.client != null) {
-                this.client.setScreen(parent);
-            }
-        }));
+        this.addDrawableChild(ButtonWidget.builder(ScreenTexts.BACK, button -> {
+                    if (this.client != null) {
+                        this.client.setScreen(parent);
+                    }
+                })
+                .position(x, y)
+                .size(200, 20)
+                .build());
     }
 
     @Override
-    public void render(MatrixStack matrices, int mouseX, int mouseY, float delta) {
-        this.renderBackground(matrices);
-        drawCenteredText(matrices, this.textRenderer, new TranslatableText("config.infinityitems.missing.title"),
+    public void render(DrawContext context, int mouseX, int mouseY, float delta) {
+        this.renderBackground(context);
+        context.drawCenteredTextWithShadow(this.textRenderer,
+                Text.translatable("config.infinityitems.missing.title"),
                 this.width / 2, this.height / 2 - 20, 0xFFFFFF);
-        drawCenteredText(matrices, this.textRenderer, new TranslatableText("config.infinityitems.missing.body"),
+        context.drawCenteredTextWithShadow(this.textRenderer,
+                Text.translatable("config.infinityitems.missing.body"),
                 this.width / 2, this.height / 2 - 5, 0xAAAAAA);
-        super.render(matrices, mouseX, mouseY, delta);
+        super.render(context, mouseX, mouseY, delta);
     }
 }
