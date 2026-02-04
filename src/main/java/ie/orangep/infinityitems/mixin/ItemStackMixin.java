@@ -4,13 +4,16 @@ import ie.orangep.infinityitems.InfinityItems;
 import java.util.function.Consumer;
 import net.minecraft.entity.LivingEntity;
 import net.minecraft.entity.player.PlayerEntity;
+import net.minecraft.entity.EquipmentSlot;
 import net.minecraft.item.ItemStack;
+import net.minecraft.item.Item;
+import net.minecraft.item.ItemConvertible;
 import net.minecraft.item.ItemUsageContext;
 import net.minecraft.server.network.ServerPlayerEntity;
+import net.minecraft.server.world.ServerWorld;
 import net.minecraft.util.ActionResult;
 import net.minecraft.util.Hand;
 import net.minecraft.util.TypedActionResult;
-import net.minecraft.util.math.random.Random;
 import net.minecraft.world.World;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
@@ -38,6 +41,27 @@ public abstract class ItemStackMixin {
 
     @Shadow
     private int count;
+
+    private boolean iis_shouldCancelDamage(ItemStack self, int amount) {
+        if (!InfinityItems.shouldIgnoreDurability(self)) {
+            return false;
+        }
+        if (InfinityItems.getConfig().enableDurabilityFloor) {
+            int floor = Math.max(1, InfinityItems.getConfig().durabilityFloor);
+            int maxDamage = getMaxDamage();
+            int damage = getDamage();
+            int maxAllowed = Math.max(0, maxDamage - floor);
+            if (damage >= maxAllowed) {
+                return true;
+            }
+            if (damage + amount > maxAllowed) {
+                setDamage(maxAllowed);
+                return true;
+            }
+            return false;
+        }
+        return true;
+    }
 
     @Inject(method = "decrement(I)V", at = @At("HEAD"), cancellable = true)
     private void iis_decrement(int amount, CallbackInfo ci) {
@@ -91,56 +115,33 @@ public abstract class ItemStackMixin {
         cir.setReturnValue(result);
     }
 
-    @Inject(method = "damage(ILnet/minecraft/util/math/random/Random;Lnet/minecraft/server/network/ServerPlayerEntity;)Z",
+    @Inject(method = "damage(ILnet/minecraft/server/world/ServerWorld;Lnet/minecraft/server/network/ServerPlayerEntity;Ljava/util/function/Consumer;)V",
             at = @At("HEAD"), cancellable = true)
-    private void iis_damage(int amount, Random random, ServerPlayerEntity player, CallbackInfoReturnable<Boolean> cir) {
+    private void iis_damage(int amount, ServerWorld world, ServerPlayerEntity player,
+                            Consumer<Item> breakCallback, CallbackInfo ci) {
         ItemStack self = (ItemStack) (Object) this;
-        if (!InfinityItems.shouldIgnoreDurability(self)) {
-            return;
+        if (iis_shouldCancelDamage(self, amount)) {
+            ci.cancel();
         }
-        if (InfinityItems.getConfig().enableDurabilityFloor) {
-            int floor = Math.max(1, InfinityItems.getConfig().durabilityFloor);
-            int maxDamage = getMaxDamage();
-            int damage = getDamage();
-            int maxAllowed = Math.max(0, maxDamage - floor);
-            if (damage >= maxAllowed) {
-                cir.setReturnValue(false);
-                return;
-            }
-            if (damage + amount > maxAllowed) {
-                setDamage(maxAllowed);
-                cir.setReturnValue(false);
-                return;
-            }
-            return;
-        }
-        cir.setReturnValue(false);
     }
 
-    @Inject(method = "damage(ILnet/minecraft/entity/LivingEntity;Ljava/util/function/Consumer;)V",
+    @Inject(method = "damage(ILnet/minecraft/entity/LivingEntity;Lnet/minecraft/entity/EquipmentSlot;)V",
             at = @At("HEAD"), cancellable = true)
-    private <T extends LivingEntity> void iis_damage(int amount, T entity, Consumer<T> breakCallback, CallbackInfo ci) {
+    private void iis_damage(int amount, LivingEntity entity, EquipmentSlot slot, CallbackInfo ci) {
         ItemStack self = (ItemStack) (Object) this;
-        if (!InfinityItems.shouldIgnoreDurability(self)) {
-            return;
+        if (iis_shouldCancelDamage(self, amount)) {
+            ci.cancel();
         }
-        if (InfinityItems.getConfig().enableDurabilityFloor) {
-            int floor = Math.max(1, InfinityItems.getConfig().durabilityFloor);
-            int maxDamage = getMaxDamage();
-            int damage = getDamage();
-            int maxAllowed = Math.max(0, maxDamage - floor);
-            if (damage >= maxAllowed) {
-                ci.cancel();
-                return;
-            }
-            if (damage + amount > maxAllowed) {
-                setDamage(maxAllowed);
-                ci.cancel();
-                return;
-            }
-            return;
+    }
+
+    @Inject(method = "damage(ILnet/minecraft/item/ItemConvertible;Lnet/minecraft/entity/LivingEntity;Lnet/minecraft/entity/EquipmentSlot;)Lnet/minecraft/item/ItemStack;",
+            at = @At("HEAD"), cancellable = true)
+    private void iis_damage(int amount, ItemConvertible item, LivingEntity entity, EquipmentSlot slot,
+                            CallbackInfoReturnable<ItemStack> cir) {
+        ItemStack self = (ItemStack) (Object) this;
+        if (iis_shouldCancelDamage(self, amount)) {
+            cir.setReturnValue(self);
         }
-        ci.cancel();
     }
 
     @Inject(method = "use", at = @At("HEAD"), cancellable = true)

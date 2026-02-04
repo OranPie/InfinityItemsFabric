@@ -1,38 +1,29 @@
 package ie.orangep.infinityitems;
 
 import ie.orangep.infinityitems.config.InfinityItemsConfig;
-import ie.orangep.infinityitems.enchant.InfinityEnchantment;
 import net.fabricmc.api.ModInitializer;
 import net.fabricmc.fabric.api.command.v2.CommandRegistrationCallback;
-import net.minecraft.enchantment.Enchantment;
-import net.minecraft.enchantment.EnchantmentHelper;
+import net.minecraft.component.DataComponentTypes;
+import net.minecraft.component.type.NbtComponent;
 import net.minecraft.item.BlockItem;
 import net.minecraft.item.BucketItem;
 import net.minecraft.item.ItemStack;
 import net.minecraft.item.Items;
 import net.minecraft.util.Identifier;
-import net.minecraft.registry.Registries;
-import net.minecraft.registry.Registry;
 import net.minecraft.entity.player.PlayerEntity;
 import net.minecraft.entity.player.HungerManager;
 import java.util.List;
-import java.util.Map;
+import net.minecraft.registry.Registries;
 
 public class InfinityItems implements ModInitializer {
     public static final String MOD_ID = "infinityitems";
     public static final String NBT_INFINITY_KEY = "iis_infinity";
 
-    public static Enchantment INFINITY_ENCHANTMENT;
     public static InfinityItemsConfig CONFIG;
 
     @Override
     public void onInitialize() {
         CONFIG = InfinityItemsConfig.load();
-        INFINITY_ENCHANTMENT = Registry.register(
-                Registries.ENCHANTMENT,
-                new Identifier(MOD_ID, "infinity"),
-                new InfinityEnchantment()
-        );
 
         if (getConfig().enableInjectCommand) {
             CommandRegistrationCallback.EVENT.register((dispatcher,  registryAccess, environment) ->
@@ -48,10 +39,8 @@ public class InfinityItems implements ModInitializer {
         if (getConfig().listAppliesToEffects && !isAllowedByList(stack)) {
             return false;
         }
-        if (stack.hasNbt() && stack.getNbt().getBoolean(NBT_INFINITY_KEY)) {
-            return true;
-        }
-        return EnchantmentHelper.getLevel(INFINITY_ENCHANTMENT, stack) > 0;
+        NbtComponent customData = stack.get(DataComponentTypes.CUSTOM_DATA);
+        return customData != null && customData.getNbt().getBoolean(NBT_INFINITY_KEY);
     }
 
     public static void markInfinity(ItemStack stack) {
@@ -61,23 +50,18 @@ public class InfinityItems implements ModInitializer {
         if (!isAllowedByList(stack)) {
             return;
         }
-        stack.getOrCreateNbt().putBoolean(NBT_INFINITY_KEY, true);
-        if (EnchantmentHelper.getLevel(INFINITY_ENCHANTMENT, stack) <= 0) {
-            stack.addEnchantment(INFINITY_ENCHANTMENT, 1);
-        }
+        NbtComponent.set(DataComponentTypes.CUSTOM_DATA, stack,
+                nbt -> nbt.putBoolean(NBT_INFINITY_KEY, true));
+        stack.set(DataComponentTypes.ENCHANTMENT_GLINT_OVERRIDE, true);
     }
 
     public static void unmarkInfinity(ItemStack stack) {
         if (stack == null || stack.isEmpty()) {
             return;
         }
-        if (stack.hasNbt()) {
-            stack.getNbt().remove(NBT_INFINITY_KEY);
-        }
-        Map<Enchantment, Integer> enchantments = EnchantmentHelper.get(stack);
-        if (enchantments.remove(INFINITY_ENCHANTMENT) != null) {
-            EnchantmentHelper.set(enchantments, stack);
-        }
+        NbtComponent.set(DataComponentTypes.CUSTOM_DATA, stack,
+                nbt -> nbt.remove(NBT_INFINITY_KEY));
+        stack.remove(DataComponentTypes.ENCHANTMENT_GLINT_OVERRIDE);
     }
 
     public static boolean isBlockItem(ItemStack stack) {
