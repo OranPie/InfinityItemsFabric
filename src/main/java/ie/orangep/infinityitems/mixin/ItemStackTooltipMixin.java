@@ -6,7 +6,6 @@ import net.minecraft.client.item.TooltipContext;
 import net.minecraft.entity.player.PlayerEntity;
 import net.minecraft.item.ItemStack;
 import net.minecraft.text.Text;
-import net.minecraft.text.TranslatableText;
 import net.minecraft.util.Formatting;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
@@ -27,6 +26,6 @@ public class ItemStackTooltipMixin {
             return;
         }
         List<Text> tooltip = cir.getReturnValue();
-        tooltip.add(new TranslatableText("tooltip.infinityitems.infinity").formatted(Formatting.AQUA));
+        tooltip.add(Text.translatable("tooltip.infinityitems.infinity").formatted(Formatting.AQUA));
     }
 }

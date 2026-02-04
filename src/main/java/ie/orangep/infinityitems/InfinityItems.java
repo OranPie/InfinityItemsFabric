@@ -3,7 +3,7 @@ package ie.orangep.infinityitems;
 import ie.orangep.infinityitems.config.InfinityItemsConfig;
 import ie.orangep.infinityitems.enchant.InfinityEnchantment;
 import net.fabricmc.api.ModInitializer;
-import net.fabricmc.fabric.api.command.v1.CommandRegistrationCallback;
+import net.fabricmc.fabric.api.command.v2.CommandRegistrationCallback;
 import net.minecraft.enchantment.Enchantment;
 import net.minecraft.enchantment.EnchantmentHelper;
 import net.minecraft.item.BlockItem;
@@ -11,7 +11,8 @@ import net.minecraft.item.BucketItem;
 import net.minecraft.item.ItemStack;
 import net.minecraft.item.Items;
 import net.minecraft.util.Identifier;
-import net.minecraft.util.registry.Registry;
+import net.minecraft.registry.Registries;
+import net.minecraft.registry.Registry;
 import net.minecraft.entity.player.PlayerEntity;
 import net.minecraft.entity.player.HungerManager;
 import java.util.List;
@@ -28,13 +29,13 @@ public class InfinityItems implements ModInitializer {
     public void onInitialize() {
         CONFIG = InfinityItemsConfig.load();
         INFINITY_ENCHANTMENT = Registry.register(
-                Registry.ENCHANTMENT,
+                Registries.ENCHANTMENT,
                 new Identifier(MOD_ID, "infinity"),
                 new InfinityEnchantment()
         );
 
         if (getConfig().enableInjectCommand) {
-            CommandRegistrationCallback.EVENT.register((dispatcher,  environment) ->
+            CommandRegistrationCallback.EVENT.register((dispatcher,  registryAccess, environment) ->
                     InfinityItemsCommands.register(dispatcher)
             );
         }
@@ -128,7 +129,7 @@ public class InfinityItems implements ModInitializer {
         if (stack == null || stack.isEmpty()) {
             return false;
         }
-        Identifier id = Registry.ITEM.getId(stack.getItem());
+        Identifier id = Registries.ITEM.getId(stack.getItem());
         List<String> whitelist = getConfig().whitelistItems;
         if (whitelist != null && !whitelist.isEmpty() && !whitelist.contains(id.toString())) {
             return false;

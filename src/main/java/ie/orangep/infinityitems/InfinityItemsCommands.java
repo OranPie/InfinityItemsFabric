@@ -7,7 +7,7 @@ import net.minecraft.item.ItemStack;
 import net.minecraft.server.command.CommandManager;
 import net.minecraft.server.command.ServerCommandSource;
 import net.minecraft.server.network.ServerPlayerEntity;
-import net.minecraft.text.TranslatableText;
+import net.minecraft.text.Text;
 import net.minecraft.util.Hand;
 
 public final class InfinityItemsCommands {
@@ -49,22 +49,22 @@ public final class InfinityItemsCommands {
         ServerPlayerEntity player = source.getPlayer();
         ItemStack target = resolveTargetStack(player, handOverride);
         if (target.isEmpty()) {
-            source.sendError(new TranslatableText("command.infinityitems.inject.no_item"));
+            source.sendError(Text.translatable("command.infinityitems.inject.no_item"));
             return 0;
         }
 
         if (InfinityItems.isInfinity(target)) {
-            source.sendError(new TranslatableText("command.infinityitems.inject.already"));
+            source.sendError(Text.translatable("command.infinityitems.inject.already"));
             return 0;
         }
         if (!InfinityItems.canApplyInfinity(target)) {
-            source.sendError(new TranslatableText("command.infinityitems.inject.blocked"));
+            source.sendError(Text.translatable("command.infinityitems.inject.blocked"));
             return 0;
         }
 
         int cost = Math.max(0, InfinityItems.getConfig().injectLevelCost);
         if (!player.getAbilities().creativeMode && player.experienceLevel < cost) {
-            source.sendError(new TranslatableText("command.infinityitems.inject.level", cost));
+            source.sendError(Text.translatable("command.infinityitems.inject.level", cost));
             return 0;
         }
 
@@ -86,7 +86,7 @@ public final class InfinityItemsCommands {
             target.setCount(minimum);
         }
 
-        source.sendFeedback(new TranslatableText("command.infinityitems.inject.success"), true);
+        source.sendFeedback(() -> Text.translatable("command.infinityitems.inject.success"), true);
         return 1;
     }
 
@@ -94,17 +94,17 @@ public final class InfinityItemsCommands {
         ServerPlayerEntity player = source.getPlayer();
         ItemStack target = resolveTargetStack(player, handOverride);
         if (target.isEmpty()) {
-            source.sendError(new TranslatableText("command.infinityitems.remove.no_item"));
+            source.sendError(Text.translatable("command.infinityitems.remove.no_item"));
             return 0;
         }
         if (!InfinityItems.isInfinity(target)) {
-            source.sendError(new TranslatableText("command.infinityitems.remove.missing"));
+            source.sendError(Text.translatable("command.infinityitems.remove.missing"));
             return 0;
         }
 
         int cost = Math.max(0, InfinityItems.getConfig().removeLevelCost);
         if (!player.getAbilities().creativeMode && player.experienceLevel < cost) {
-            source.sendError(new TranslatableText("command.infinityitems.remove.level", cost));
+            source.sendError(Text.translatable("command.infinityitems.remove.level", cost));
             return 0;
         }
         if (!player.getAbilities().creativeMode && cost > 0) {
@@ -112,7 +112,7 @@ public final class InfinityItemsCommands {
         }
 
         InfinityItems.unmarkInfinity(target);
-        source.sendFeedback(new TranslatableText("command.infinityitems.remove.success"), true);
+        source.sendFeedback(() -> Text.translatable("command.infinityitems.remove.success"), true);
         return 1;
     }
 
@@ -121,25 +121,25 @@ public final class InfinityItemsCommands {
         ItemStack sourceStack = player.getStackInHand(from);
         ItemStack targetStack = player.getStackInHand(to);
         if (sourceStack.isEmpty() || targetStack.isEmpty()) {
-            source.sendError(new TranslatableText("command.infinityitems.move.need_both"));
+            source.sendError(Text.translatable("command.infinityitems.move.need_both"));
             return 0;
         }
         if (!InfinityItems.isInfinity(sourceStack)) {
-            source.sendError(new TranslatableText("command.infinityitems.move.source_missing"));
+            source.sendError(Text.translatable("command.infinityitems.move.source_missing"));
             return 0;
         }
         if (InfinityItems.isInfinity(targetStack)) {
-            source.sendError(new TranslatableText("command.infinityitems.move.target_has"));
+            source.sendError(Text.translatable("command.infinityitems.move.target_has"));
             return 0;
         }
         if (!InfinityItems.canApplyInfinity(targetStack)) {
-            source.sendError(new TranslatableText("command.infinityitems.move.blocked"));
+            source.sendError(Text.translatable("command.infinityitems.move.blocked"));
             return 0;
         }
 
         int cost = Math.max(0, InfinityItems.getConfig().moveLevelCost);
         if (!player.getAbilities().creativeMode && player.experienceLevel < cost) {
-            source.sendError(new TranslatableText("command.infinityitems.move.level", cost));
+            source.sendError(Text.translatable("command.infinityitems.move.level", cost));
             return 0;
         }
         if (!player.getAbilities().creativeMode && cost > 0) {
@@ -148,7 +148,7 @@ public final class InfinityItemsCommands {
 
         InfinityItems.unmarkInfinity(sourceStack);
         InfinityItems.markInfinity(targetStack);
-        source.sendFeedback(new TranslatableText("command.infinityitems.move.success"), true);
+        source.sendFeedback(() -> Text.translatable("command.infinityitems.move.success"), true);
         return 1;
     }
 

@@ -7,7 +7,6 @@ import me.shedaniel.clothconfig2.api.ConfigCategory;
 import me.shedaniel.clothconfig2.api.ConfigEntryBuilder;
 import net.minecraft.client.gui.screen.Screen;
 import net.minecraft.text.Text;
-import net.minecraft.text.TranslatableText;
 
 public final class InfinityItemsConfigScreen {
     private InfinityItemsConfigScreen() {
@@ -19,7 +18,7 @@ public final class InfinityItemsConfigScreen {
 
         ConfigBuilder builder = ConfigBuilder.create()
                 .setParentScreen(parent)
-                .setTitle(new TranslatableText("config.infinityitems.title"));
+                .setTitle(Text.translatable("config.infinityitems.title"));
 
         builder.setSavingRunnable(() -> {
             working.save();
@@ -27,218 +26,218 @@ public final class InfinityItemsConfigScreen {
         });
 
         ConfigEntryBuilder entryBuilder = builder.entryBuilder();
-        ConfigCategory general = builder.getOrCreateCategory(new TranslatableText("config.infinityitems.category.general"));
-        ConfigCategory behavior = builder.getOrCreateCategory(new TranslatableText("config.infinityitems.category.behavior"));
-        ConfigCategory arrows = builder.getOrCreateCategory(new TranslatableText("config.infinityitems.category.arrows"));
-        ConfigCategory fuel = builder.getOrCreateCategory(new TranslatableText("config.infinityitems.category.fuel"));
-        ConfigCategory costs = builder.getOrCreateCategory(new TranslatableText("config.infinityitems.category.costs"));
-        ConfigCategory lists = builder.getOrCreateCategory(new TranslatableText("config.infinityitems.category.lists"));
+        ConfigCategory general = builder.getOrCreateCategory(Text.translatable("config.infinityitems.category.general"));
+        ConfigCategory behavior = builder.getOrCreateCategory(Text.translatable("config.infinityitems.category.behavior"));
+        ConfigCategory arrows = builder.getOrCreateCategory(Text.translatable("config.infinityitems.category.arrows"));
+        ConfigCategory fuel = builder.getOrCreateCategory(Text.translatable("config.infinityitems.category.fuel"));
+        ConfigCategory costs = builder.getOrCreateCategory(Text.translatable("config.infinityitems.category.costs"));
+        ConfigCategory lists = builder.getOrCreateCategory(Text.translatable("config.infinityitems.category.lists"));
 
         general.addEntry(entryBuilder.startBooleanToggle(
-                        new TranslatableText("config.infinityitems.enableInjectCommand"),
+                        Text.translatable("config.infinityitems.enableInjectCommand"),
                         working.enableInjectCommand)
                 .setDefaultValue(true)
-                .setTooltip(new TranslatableText("config.infinityitems.enableInjectCommand.desc"))
+                .setTooltip(Text.translatable("config.infinityitems.enableInjectCommand.desc"))
                 .setSaveConsumer(value -> working.enableInjectCommand = value)
                 .build());
         general.addEntry(entryBuilder.startIntField(
-                        new TranslatableText("config.infinityitems.injectLevelCost"),
+                        Text.translatable("config.infinityitems.injectLevelCost"),
                         working.injectLevelCost)
                 .setDefaultValue(7)
                 .setMin(0)
-                .setTooltip(new TranslatableText("config.infinityitems.injectLevelCost.desc"))
+                .setTooltip(Text.translatable("config.infinityitems.injectLevelCost.desc"))
                 .setSaveConsumer(value -> working.injectLevelCost = value)
                 .build());
         general.addEntry(entryBuilder.startBooleanToggle(
-                        new TranslatableText("config.infinityitems.enableRemoveCommand"),
+                        Text.translatable("config.infinityitems.enableRemoveCommand"),
                         working.enableRemoveCommand)
                 .setDefaultValue(true)
-                .setTooltip(new TranslatableText("config.infinityitems.enableRemoveCommand.desc"))
+                .setTooltip(Text.translatable("config.infinityitems.enableRemoveCommand.desc"))
                 .setSaveConsumer(value -> working.enableRemoveCommand = value)
                 .build());
         general.addEntry(entryBuilder.startIntField(
-                        new TranslatableText("config.infinityitems.removeLevelCost"),
+                        Text.translatable("config.infinityitems.removeLevelCost"),
                         working.removeLevelCost)
                 .setDefaultValue(0)
                 .setMin(0)
-                .setTooltip(new TranslatableText("config.infinityitems.removeLevelCost.desc"))
+                .setTooltip(Text.translatable("config.infinityitems.removeLevelCost.desc"))
                 .setSaveConsumer(value -> working.removeLevelCost = value)
                 .build());
         general.addEntry(entryBuilder.startBooleanToggle(
-                        new TranslatableText("config.infinityitems.enableMoveCommand"),
+                        Text.translatable("config.infinityitems.enableMoveCommand"),
                         working.enableMoveCommand)
                 .setDefaultValue(true)
-                .setTooltip(new TranslatableText("config.infinityitems.enableMoveCommand.desc"))
+                .setTooltip(Text.translatable("config.infinityitems.enableMoveCommand.desc"))
                 .setSaveConsumer(value -> working.enableMoveCommand = value)
                 .build());
         general.addEntry(entryBuilder.startIntField(
-                        new TranslatableText("config.infinityitems.moveLevelCost"),
+                        Text.translatable("config.infinityitems.moveLevelCost"),
                         working.moveLevelCost)
                 .setDefaultValue(7)
                 .setMin(0)
-                .setTooltip(new TranslatableText("config.infinityitems.moveLevelCost.desc"))
+                .setTooltip(Text.translatable("config.infinityitems.moveLevelCost.desc"))
                 .setSaveConsumer(value -> working.moveLevelCost = value)
                 .build());
 
         behavior.addEntry(entryBuilder.startBooleanToggle(
-                        new TranslatableText("config.infinityitems.enableBucketInfiniteUse"),
+                        Text.translatable("config.infinityitems.enableBucketInfiniteUse"),
                         working.enableBucketInfiniteUse)
                 .setDefaultValue(true)
-                .setTooltip(new TranslatableText("config.infinityitems.enableBucketInfiniteUse.desc"))
+                .setTooltip(Text.translatable("config.infinityitems.enableBucketInfiniteUse.desc"))
                 .setSaveConsumer(value -> working.enableBucketInfiniteUse = value)
                 .build());
         behavior.addEntry(entryBuilder.startBooleanToggle(
-                        new TranslatableText("config.infinityitems.enablePotionInfiniteUse"),
+                        Text.translatable("config.infinityitems.enablePotionInfiniteUse"),
                         working.enablePotionInfiniteUse)
                 .setDefaultValue(true)
-                .setTooltip(new TranslatableText("config.infinityitems.enablePotionInfiniteUse.desc"))
+                .setTooltip(Text.translatable("config.infinityitems.enablePotionInfiniteUse.desc"))
                 .setSaveConsumer(value -> working.enablePotionInfiniteUse = value)
                 .build());
         behavior.addEntry(entryBuilder.startBooleanToggle(
-                        new TranslatableText("config.infinityitems.enableTotemInfiniteUse"),
+                        Text.translatable("config.infinityitems.enableTotemInfiniteUse"),
                         working.enableTotemInfiniteUse)
                 .setDefaultValue(true)
-                .setTooltip(new TranslatableText("config.infinityitems.enableTotemInfiniteUse.desc"))
+                .setTooltip(Text.translatable("config.infinityitems.enableTotemInfiniteUse.desc"))
                 .setSaveConsumer(value -> working.enableTotemInfiniteUse = value)
                 .build());
         behavior.addEntry(entryBuilder.startBooleanToggle(
-                        new TranslatableText("config.infinityitems.enableNonBlockInfiniteDurability"),
+                        Text.translatable("config.infinityitems.enableNonBlockInfiniteDurability"),
                         working.enableNonBlockInfiniteDurability)
                 .setDefaultValue(true)
-                .setTooltip(new TranslatableText("config.infinityitems.enableNonBlockInfiniteDurability.desc"))
+                .setTooltip(Text.translatable("config.infinityitems.enableNonBlockInfiniteDurability.desc"))
                 .setSaveConsumer(value -> working.enableNonBlockInfiniteDurability = value)
                 .build());
         behavior.addEntry(entryBuilder.startBooleanToggle(
-                        new TranslatableText("config.infinityitems.enableDurabilityFloor"),
+                        Text.translatable("config.infinityitems.enableDurabilityFloor"),
                         working.enableDurabilityFloor)
                 .setDefaultValue(false)
-                .setTooltip(new TranslatableText("config.infinityitems.enableDurabilityFloor.desc"))
+                .setTooltip(Text.translatable("config.infinityitems.enableDurabilityFloor.desc"))
                 .setSaveConsumer(value -> working.enableDurabilityFloor = value)
                 .build());
         behavior.addEntry(entryBuilder.startIntField(
-                        new TranslatableText("config.infinityitems.durabilityFloor"),
+                        Text.translatable("config.infinityitems.durabilityFloor"),
                         working.durabilityFloor)
                 .setDefaultValue(1)
                 .setMin(1)
-                .setTooltip(new TranslatableText("config.infinityitems.durabilityFloor.desc"))
+                .setTooltip(Text.translatable("config.infinityitems.durabilityFloor.desc"))
                 .setSaveConsumer(value -> working.durabilityFloor = value)
                 .build());
         behavior.addEntry(entryBuilder.startBooleanToggle(
-                        new TranslatableText("config.infinityitems.enableNonBlockMinStackTwo"),
+                        Text.translatable("config.infinityitems.enableNonBlockMinStackTwo"),
                         working.enableNonBlockMinStackTwo)
                 .setDefaultValue(true)
-                .setTooltip(new TranslatableText("config.infinityitems.enableNonBlockMinStackTwo.desc"))
+                .setTooltip(Text.translatable("config.infinityitems.enableNonBlockMinStackTwo.desc"))
                 .setSaveConsumer(value -> working.enableNonBlockMinStackTwo = value)
                 .build());
         behavior.addEntry(entryBuilder.startBooleanToggle(
-                        new TranslatableText("config.infinityitems.enableBlockInfinitePlace"),
+                        Text.translatable("config.infinityitems.enableBlockInfinitePlace"),
                         working.enableBlockInfinitePlace)
                 .setDefaultValue(true)
-                .setTooltip(new TranslatableText("config.infinityitems.enableBlockInfinitePlace.desc"))
+                .setTooltip(Text.translatable("config.infinityitems.enableBlockInfinitePlace.desc"))
                 .setSaveConsumer(value -> working.enableBlockInfinitePlace = value)
                 .build());
         behavior.addEntry(entryBuilder.startBooleanToggle(
-                        new TranslatableText("config.infinityitems.enableKeepInfinityOnDeath"),
+                        Text.translatable("config.infinityitems.enableKeepInfinityOnDeath"),
                         working.enableKeepInfinityOnDeath)
                 .setDefaultValue(true)
-                .setTooltip(new TranslatableText("config.infinityitems.enableKeepInfinityOnDeath.desc"))
+                .setTooltip(Text.translatable("config.infinityitems.enableKeepInfinityOnDeath.desc"))
                 .setSaveConsumer(value -> working.enableKeepInfinityOnDeath = value)
                 .build());
         behavior.addEntry(entryBuilder.startBooleanToggle(
-                        new TranslatableText("config.infinityitems.enableInfinityTooltip"),
+                        Text.translatable("config.infinityitems.enableInfinityTooltip"),
                         working.enableInfinityTooltip)
                 .setDefaultValue(true)
-                .setTooltip(new TranslatableText("config.infinityitems.enableInfinityTooltip.desc"))
+                .setTooltip(Text.translatable("config.infinityitems.enableInfinityTooltip.desc"))
                 .setSaveConsumer(value -> working.enableInfinityTooltip = value)
                 .build());
 
         arrows.addEntry(entryBuilder.startBooleanToggle(
-                        new TranslatableText("config.infinityitems.enablePotionArrowInfiniteDuration"),
+                        Text.translatable("config.infinityitems.enablePotionArrowInfiniteDuration"),
                         working.enablePotionArrowInfiniteDuration)
                 .setDefaultValue(true)
-                .setTooltip(new TranslatableText("config.infinityitems.enablePotionArrowInfiniteDuration.desc"))
+                .setTooltip(Text.translatable("config.infinityitems.enablePotionArrowInfiniteDuration.desc"))
                 .setSaveConsumer(value -> working.enablePotionArrowInfiniteDuration = value)
                 .build());
         arrows.addEntry(entryBuilder.startBooleanToggle(
-                        new TranslatableText("config.infinityitems.enableSpectralArrowInfiniteDuration"),
+                        Text.translatable("config.infinityitems.enableSpectralArrowInfiniteDuration"),
                         working.enableSpectralArrowInfiniteDuration)
                 .setDefaultValue(true)
-                .setTooltip(new TranslatableText("config.infinityitems.enableSpectralArrowInfiniteDuration.desc"))
+                .setTooltip(Text.translatable("config.infinityitems.enableSpectralArrowInfiniteDuration.desc"))
                 .setSaveConsumer(value -> working.enableSpectralArrowInfiniteDuration = value)
                 .build());
 
         fuel.addEntry(entryBuilder.startBooleanToggle(
-                        new TranslatableText("config.infinityitems.enableLavaBucketInfiniteFuel"),
+                        Text.translatable("config.infinityitems.enableLavaBucketInfiniteFuel"),
                         working.enableLavaBucketInfiniteFuel)
                 .setDefaultValue(true)
-                .setTooltip(new TranslatableText("config.infinityitems.enableLavaBucketInfiniteFuel.desc"))
+                .setTooltip(Text.translatable("config.infinityitems.enableLavaBucketInfiniteFuel.desc"))
                 .setSaveConsumer(value -> working.enableLavaBucketInfiniteFuel = value)
                 .build());
         fuel.addEntry(entryBuilder.startBooleanToggle(
-                        new TranslatableText("config.infinityitems.enableInfinityFuelAll"),
+                        Text.translatable("config.infinityitems.enableInfinityFuelAll"),
                         working.enableInfinityFuelAll)
                 .setDefaultValue(true)
-                .setTooltip(new TranslatableText("config.infinityitems.enableInfinityFuelAll.desc"))
+                .setTooltip(Text.translatable("config.infinityitems.enableInfinityFuelAll.desc"))
                 .setSaveConsumer(value -> working.enableInfinityFuelAll = value)
                 .build());
         fuel.addEntry(entryBuilder.startStringDropdownMenu(
-                        new TranslatableText("config.infinityitems.infinityFuelMode"),
+                        Text.translatable("config.infinityitems.infinityFuelMode"),
                         working.infinityFuelMode)
                 .setSelections(java.util.Arrays.asList("SET_FUEL_TIME_MAX", "PREVENT_DECREASE_COUNT"))
                 .setDefaultValue("SET_FUEL_TIME_MAX")
-                .setTooltip(new TranslatableText("config.infinityitems.infinityFuelMode.desc"))
+                .setTooltip(Text.translatable("config.infinityitems.infinityFuelMode.desc"))
                 .setSaveConsumer(value -> working.infinityFuelMode = value)
                 .build());
 
         costs.addEntry(entryBuilder.startBooleanToggle(
-                        new TranslatableText("config.infinityitems.enableUseCost"),
+                        Text.translatable("config.infinityitems.enableUseCost"),
                         working.enableUseCost)
                 .setDefaultValue(false)
-                .setTooltip(new TranslatableText("config.infinityitems.enableUseCost.desc"))
+                .setTooltip(Text.translatable("config.infinityitems.enableUseCost.desc"))
                 .setSaveConsumer(value -> working.enableUseCost = value)
                 .build());
         costs.addEntry(entryBuilder.startIntField(
-                        new TranslatableText("config.infinityitems.useCostExperienceLevels"),
+                        Text.translatable("config.infinityitems.useCostExperienceLevels"),
                         working.useCostExperienceLevels)
                 .setDefaultValue(0)
                 .setMin(0)
-                .setTooltip(new TranslatableText("config.infinityitems.useCostExperienceLevels.desc"))
+                .setTooltip(Text.translatable("config.infinityitems.useCostExperienceLevels.desc"))
                 .setSaveConsumer(value -> working.useCostExperienceLevels = value)
                 .build());
         costs.addEntry(entryBuilder.startIntField(
-                        new TranslatableText("config.infinityitems.useCostHunger"),
+                        Text.translatable("config.infinityitems.useCostHunger"),
                         working.useCostHunger)
                 .setDefaultValue(0)
                 .setMin(0)
-                .setTooltip(new TranslatableText("config.infinityitems.useCostHunger.desc"))
+                .setTooltip(Text.translatable("config.infinityitems.useCostHunger.desc"))
                 .setSaveConsumer(value -> working.useCostHunger = value)
                 .build());
         costs.addEntry(entryBuilder.startIntField(
-                        new TranslatableText("config.infinityitems.useCooldownTicks"),
+                        Text.translatable("config.infinityitems.useCooldownTicks"),
                         working.useCooldownTicks)
                 .setDefaultValue(0)
                 .setMin(0)
-                .setTooltip(new TranslatableText("config.infinityitems.useCooldownTicks.desc"))
+                .setTooltip(Text.translatable("config.infinityitems.useCooldownTicks.desc"))
                 .setSaveConsumer(value -> working.useCooldownTicks = value)
                 .build());
 
         lists.addEntry(entryBuilder.startStrList(
-                        new TranslatableText("config.infinityitems.whitelistItems"),
+                        Text.translatable("config.infinityitems.whitelistItems"),
                         working.whitelistItems)
-                .setTooltip(new TranslatableText("config.infinityitems.whitelistItems.desc"))
+                .setTooltip(Text.translatable("config.infinityitems.whitelistItems.desc"))
                 .setSaveConsumer(value -> working.whitelistItems = value)
                 .build());
         lists.addEntry(entryBuilder.startStrList(
-                        new TranslatableText("config.infinityitems.blacklistItems"),
+                        Text.translatable("config.infinityitems.blacklistItems"),
                         working.blacklistItems)
-                .setTooltip(new TranslatableText("config.infinityitems.blacklistItems.desc"))
+                .setTooltip(Text.translatable("config.infinityitems.blacklistItems.desc"))
                 .setSaveConsumer(value -> working.blacklistItems = value)
                 .build());
         lists.addEntry(entryBuilder.startBooleanToggle(
-                        new TranslatableText("config.infinityitems.listAppliesToEffects"),
+                        Text.translatable("config.infinityitems.listAppliesToEffects"),
                         working.listAppliesToEffects)
                 .setDefaultValue(false)
-                .setTooltip(new TranslatableText("config.infinityitems.listAppliesToEffects.desc"))
+                .setTooltip(Text.translatable("config.infinityitems.listAppliesToEffects.desc"))
                 .setSaveConsumer(value -> working.listAppliesToEffects = value)
                 .build());
 

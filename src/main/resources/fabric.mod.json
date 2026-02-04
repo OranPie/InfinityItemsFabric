@@ -29,7 +29,7 @@
     "minecraft": "${minecraft_version}"
   },
   "suggests": {
-    "modmenu": ">=3.2.5",
-    "cloth-config2": ">=6.4.90"
+    "modmenu": ">=7.2.0",
+    "cloth-config2": ">=11.1.118"
   }
 }
