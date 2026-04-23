@@ -3,7 +3,7 @@ package ie.orangep.infinityitems;
 import ie.orangep.infinityitems.config.InfinityItemsConfig;
 import ie.orangep.infinityitems.enchant.InfinityEnchantment;
 import net.fabricmc.api.ModInitializer;
-import net.fabricmc.fabric.api.command.v1.CommandRegistrationCallback;
+import net.fabricmc.fabric.api.command.v2.CommandRegistrationCallback;
 import net.minecraft.enchantment.Enchantment;
 import net.minecraft.enchantment.EnchantmentHelper;
 import net.minecraft.item.BlockItem;
@@ -34,7 +34,7 @@ public class InfinityItems implements ModInitializer {
         );
 
         if (getConfig().enableInjectCommand) {
-            CommandRegistrationCallback.EVENT.register((dispatcher,  environment) ->
+            CommandRegistrationCallback.EVENT.register((dispatcher, registryAccess, environment) ->
                     InfinityItemsCommands.register(dispatcher)
             );
         }
