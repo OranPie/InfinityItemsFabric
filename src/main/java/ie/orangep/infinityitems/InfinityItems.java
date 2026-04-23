@@ -40,7 +40,7 @@ public class InfinityItems implements ModInitializer {
             return false;
         }
         NbtComponent customData = stack.get(DataComponentTypes.CUSTOM_DATA);
-        return customData != null && customData.getNbt().getBoolean(NBT_INFINITY_KEY).orElse(false);
+        return customData != null && customData.copyNbt().getBoolean(NBT_INFINITY_KEY, false);
     }
 
     public static void markInfinity(ItemStack stack) {
