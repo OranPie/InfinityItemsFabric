@@ -32,10 +32,10 @@ public class MissingConfigScreen extends Screen {
     public void render(MatrixStack matrices, int mouseX, int mouseY, float delta) {
         this.renderBackground(matrices);
         this.drawCenteredTextWithShadow(matrices, this.textRenderer,
-                Text.translatable("config.infinityitems.missing.title"),
+                Text.translatable("config.infinityitems.missing.title").asOrderedText(),
                 this.width / 2, this.height / 2 - 20, 0xFFFFFF);
         this.drawCenteredTextWithShadow(matrices, this.textRenderer,
-                Text.translatable("config.infinityitems.missing.body"),
+                Text.translatable("config.infinityitems.missing.body").asOrderedText(),
                 this.width / 2, this.height / 2 - 5, 0xAAAAAA);
         super.render(matrices, mouseX, mouseY, delta);
     }
