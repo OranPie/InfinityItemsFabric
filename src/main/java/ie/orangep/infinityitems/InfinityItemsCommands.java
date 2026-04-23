@@ -86,7 +86,7 @@ public final class InfinityItemsCommands {
             target.setCount(minimum);
         }
 
-        source.sendFeedback(() -> Text.translatable("command.infinityitems.inject.success"), true);
+        source.sendFeedback(Text.translatable("command.infinityitems.inject.success"), true);
         return 1;
     }
 
@@ -112,7 +112,7 @@ public final class InfinityItemsCommands {
         }
 
         InfinityItems.unmarkInfinity(target);
-        source.sendFeedback(() -> Text.translatable("command.infinityitems.remove.success"), true);
+        source.sendFeedback(Text.translatable("command.infinityitems.remove.success"), true);
         return 1;
     }
 
@@ -148,7 +148,7 @@ public final class InfinityItemsCommands {
 
         InfinityItems.unmarkInfinity(sourceStack);
         InfinityItems.markInfinity(targetStack);
-        source.sendFeedback(() -> Text.translatable("command.infinityitems.move.success"), true);
+        source.sendFeedback(Text.translatable("command.infinityitems.move.success"), true);
         return 1;
     }
 

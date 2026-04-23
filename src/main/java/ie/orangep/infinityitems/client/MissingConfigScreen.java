@@ -2,7 +2,7 @@ package ie.orangep.infinityitems.client;
 
 import net.minecraft.client.gui.screen.Screen;
 import net.minecraft.client.gui.widget.ButtonWidget;
-import net.minecraft.client.gui.DrawContext;
+import net.minecraft.client.util.math.MatrixStack;
 import net.minecraft.screen.ScreenTexts;
 import net.minecraft.text.Text;
 
@@ -29,14 +29,14 @@ public class MissingConfigScreen extends Screen {
     }
 
     @Override
-    public void render(DrawContext context, int mouseX, int mouseY, float delta) {
-        this.renderBackground(context);
-        context.drawCenteredTextWithShadow(this.textRenderer,
+    public void render(MatrixStack matrices, int mouseX, int mouseY, float delta) {
+        this.renderBackground(matrices);
+        this.drawCenteredTextWithShadow(matrices, this.textRenderer,
                 Text.translatable("config.infinityitems.missing.title"),
                 this.width / 2, this.height / 2 - 20, 0xFFFFFF);
-        context.drawCenteredTextWithShadow(this.textRenderer,
+        this.drawCenteredTextWithShadow(matrices, this.textRenderer,
                 Text.translatable("config.infinityitems.missing.body"),
                 this.width / 2, this.height / 2 - 5, 0xAAAAAA);
-        super.render(context, mouseX, mouseY, delta);
+        super.render(matrices, mouseX, mouseY, delta);
     }
 }
