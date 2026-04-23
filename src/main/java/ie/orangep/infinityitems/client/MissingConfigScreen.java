@@ -30,7 +30,7 @@ public class MissingConfigScreen extends Screen {
 
     @Override
     public void render(DrawContext context, int mouseX, int mouseY, float delta) {
-        this.renderBackground(context);
+        this.renderBackground(context, mouseX, mouseY, delta);
         context.drawCenteredTextWithShadow(this.textRenderer,
                 Text.translatable("config.infinityitems.missing.title"),
                 this.width / 2, this.height / 2 - 20, 0xFFFFFF);
