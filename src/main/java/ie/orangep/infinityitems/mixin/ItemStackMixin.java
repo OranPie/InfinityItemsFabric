@@ -13,7 +13,6 @@ import net.minecraft.server.network.ServerPlayerEntity;
 import net.minecraft.server.world.ServerWorld;
 import net.minecraft.util.ActionResult;
 import net.minecraft.util.Hand;
-import net.minecraft.util.TypedActionResult;
 import net.minecraft.world.World;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
@@ -146,19 +145,19 @@ public abstract class ItemStackMixin {
 
     @Inject(method = "use", at = @At("HEAD"), cancellable = true)
     private void iis_use(World world, PlayerEntity user, Hand hand,
-                         CallbackInfoReturnable<TypedActionResult<ItemStack>> cir) {
+                         CallbackInfoReturnable<ActionResult> cir) {
         ItemStack self = (ItemStack) (Object) this;
         if (!InfinityItems.shouldApplyUseCost(self)) {
             return;
         }
         if (!InfinityItems.canUseWithCosts(user, self)) {
-            cir.setReturnValue(TypedActionResult.fail(self));
+            cir.setReturnValue(ActionResult.FAIL);
         }
     }
 
     @Inject(method = "use", at = @At("RETURN"))
     private void iis_useReturn(World world, PlayerEntity user, Hand hand,
-                               CallbackInfoReturnable<TypedActionResult<ItemStack>> cir) {
+                               CallbackInfoReturnable<ActionResult> cir) {
         if (world.isClient) {
             return;
         }
@@ -166,8 +165,8 @@ public abstract class ItemStackMixin {
         if (!InfinityItems.shouldApplyUseCost(self)) {
             return;
         }
-        TypedActionResult<ItemStack> result = cir.getReturnValue();
-        if (result != null && result.getResult().isAccepted()) {
+        ActionResult result = cir.getReturnValue();
+        if (result != null && result.isAccepted()) {
             InfinityItems.applyUseCosts(user, self);
         }
     }

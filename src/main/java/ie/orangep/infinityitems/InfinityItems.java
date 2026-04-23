@@ -144,7 +144,7 @@ public class InfinityItems implements ModInitializer {
         if (player == null || player.getAbilities().creativeMode) {
             return true;
         }
-        if (config.useCooldownTicks > 0 && player.getItemCooldownManager().isCoolingDown(stack.getItem())) {
+        if (config.useCooldownTicks > 0 && player.getItemCooldownManager().isCoolingDown(stack)) {
             return false;
         }
         if (config.useCostExperienceLevels > 0 && player.experienceLevel < config.useCostExperienceLevels) {
@@ -175,7 +175,7 @@ public class InfinityItems implements ModInitializer {
             hunger.setFoodLevel(Math.max(0, hunger.getFoodLevel() - config.useCostHunger));
         }
         if (config.useCooldownTicks > 0) {
-            player.getItemCooldownManager().set(stack.getItem(), config.useCooldownTicks);
+            player.getItemCooldownManager().set(stack, config.useCooldownTicks);
         }
     }
 

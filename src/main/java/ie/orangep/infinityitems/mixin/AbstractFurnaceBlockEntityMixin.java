@@ -17,7 +17,6 @@ public class AbstractFurnaceBlockEntityMixin {
     private void iis_getFuelTime(ItemStack stack, CallbackInfoReturnable<Integer> cir) {
         if (InfinityItems.getConfig().enableInfinityFuelAll
                 && InfinityItems.isInfinity(stack)
-                && AbstractFurnaceBlockEntity.canUseAsFuel(stack)
                 && "SET_FUEL_TIME_MAX".equalsIgnoreCase(InfinityItems.getConfig().infinityFuelMode)) {
             cir.setReturnValue(Integer.MAX_VALUE);
             return;
@@ -35,8 +34,7 @@ public class AbstractFurnaceBlockEntityMixin {
     private static void iis_tickDecrement(ItemStack stack, int amount) {
         boolean infinityFuelAll = InfinityItems.getConfig().enableInfinityFuelAll
                 && "PREVENT_DECREASE_COUNT".equalsIgnoreCase(InfinityItems.getConfig().infinityFuelMode)
-                && InfinityItems.isInfinity(stack)
-                && AbstractFurnaceBlockEntity.canUseAsFuel(stack);
+                && InfinityItems.isInfinity(stack);
         boolean infinityLava = InfinityItems.getConfig().enableLavaBucketInfiniteFuel
                 && "PREVENT_DECREASE_COUNT".equalsIgnoreCase(InfinityItems.getConfig().infinityFuelMode)
                 && InfinityItems.isInfinity(stack)
