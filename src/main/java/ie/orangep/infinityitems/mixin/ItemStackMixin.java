@@ -158,7 +158,7 @@ public abstract class ItemStackMixin {
     @Inject(method = "use", at = @At("RETURN"))
     private void iis_useReturn(World world, PlayerEntity user, Hand hand,
                                CallbackInfoReturnable<ActionResult> cir) {
-        if (world.isClient) {
+        if (world.isClient()) {
             return;
         }
         ItemStack self = (ItemStack) (Object) this;
@@ -185,7 +185,7 @@ public abstract class ItemStackMixin {
 
     @Inject(method = "useOnBlock", at = @At("RETURN"))
     private void iis_useOnBlockReturn(ItemUsageContext context, CallbackInfoReturnable<ActionResult> cir) {
-        if (context.getWorld().isClient) {
+        if (context.getWorld().isClient()) {
             return;
         }
         ItemStack self = (ItemStack) (Object) this;
