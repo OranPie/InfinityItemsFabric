@@ -26,10 +26,10 @@
   "depends": {
     "fabricloader": ">=${loader_version}",
     "fabric-api": "*",
-    "minecraft": "${minecraft_version}"
+    "minecraft": ">=1.18 <1.19"
   },
   "suggests": {
     "modmenu": ">=3.2.5",
-    "cloth-config2": ">=6.4.90"
+    "cloth-config2": ">=6.5.102"
   }
 }
