@@ -26,7 +26,7 @@
   "depends": {
     "fabricloader": ">=${loader_version}",
     "fabric-api": "*",
-    "minecraft": ">=1.19.2 <1.19.3"
+    "minecraft": ">=1.19 <1.19.1"
   },
   "suggests": {
     "modmenu": ">=4.1.2",
